@@ -4,7 +4,7 @@ use crate::resources::{
     Basic, CarePlan, CareTeam, Organization, Patient, PlanDefinition, Practitioner, PractitionerRole,
     QuestionnaireResponse, ServiceRequest, Task,
 };
-use crate::types::{Extension, Meta};
+use crate::types::{CodeableConcept, Coding, Extension, Meta, Period, Reference};
 use crate::{codes, resource, type_struct};
 
 type_struct!(ActivityDefinition {
@@ -29,12 +29,34 @@ impl Bundle {
     }
 }
 
+type_struct!(Consent {
+    pub id: Option<String>,
+    pub meta: Option<Meta>,
+    pub status: codes::ConsentState,
+    pub subject: Option<Reference>,
+    pub manager: Vec<Reference>,
+    pub provision: Vec<ConsentProvision>,
+});
+
+type_struct!(ConsentProvision {
+    pub actor: Vec<ConsentProvisionActor>,
+    pub period: Option<Period>,
+    pub purpose: Vec<Coding>,
+});
+
+type_struct!(ConsentProvisionActor {
+    pub extension: Vec<Extension>,
+    pub role: CodeableConcept,
+    pub reference: Reference,
+});
+
 resource!([
     ActivityDefinition,
     Basic,
     Bundle,
     CarePlan,
     CareTeam,
+    Consent,
     Organization,
     Patient,
     PlanDefinition,
