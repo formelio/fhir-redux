@@ -52,6 +52,15 @@ pub enum ExtensionValue {
     Uri(String),
 }
 
+impl ExtensionValue {
+    pub fn as_reference(&self) -> Option<&Reference> {
+        match &self {
+            Self::Reference(reference) => Some(reference),
+            _ => None,
+        }
+    }
+}
+
 pub trait ValueByUrlExt {
     fn value_by_url(&self, url: &str) -> Option<&ExtensionValue>;
 }
@@ -89,6 +98,7 @@ type_struct!(CodeableConcept {
 });
 
 type_struct!(Reference {
+    pub identifier: Option<Identifier>,
     pub extension: Vec<Extension>,
     pub reference: Option<String>,
     pub r#type: Option<String>,
