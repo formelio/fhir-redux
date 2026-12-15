@@ -44,6 +44,7 @@ type_struct!(Task {
 
 type_struct!(Endpoint {
     pub id: String,
+    pub extension: Vec<Extension>,
     pub status: codes::EndpointStatus,
     #[serde(default = "Endpoint::connection_type")]
     #[builder(default = "Endpoint::connection_type()")]
