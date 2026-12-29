@@ -110,6 +110,7 @@ type_struct!(Task {
     pub intent: String,
     pub r#for: Option<Reference>,
     pub requested_period: Option<Period>,
+    pub execution_period: Option<Period>,
     pub authored_on: Option<DateTime>,
     pub last_modified: Option<DateTime>,
     pub requester: Option<Reference>,
